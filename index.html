@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17343a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fitness HQ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Fitness HQ</title>
+<style>
+:root{color-scheme:light;--bg:#f2f6f4;--card:#fff;--ink:#193238;--muted:#718187;--line:#e2eae6;--green:#167b61;--mint:#dff2e9;--nav:#17343a;--red:#a54135}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}header{background:var(--nav);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 20px;border-radius:0 0 23px 23px}.eyebrow{font-size:10px;letter-spacing:1.6px;color:#b2ceca;font-weight:800}.brand{font-size:27px;font-weight:850;margin:4px 0}.sub{color:#c5d6d3;font-size:13px}main{max-width:760px;margin:auto;padding:15px 14px calc(100px + env(safe-area-inset-bottom))}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 10px}.tab{white-space:nowrap;border:0;border-radius:99px;padding:10px 14px;background:#e3ebe7;color:#4c6265;font-weight:750}.tab.active{background:var(--nav);color:white}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:11px;box-shadow:0 2px 8px #18363a08}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.7px}.big{font-size:27px;font-weight:850;margin:5px 0}.small{font-size:12px;color:var(--muted)}h2{font-size:19px;margin:7px 0 13px}h3{font-size:14px;margin:0 0 10px}.progress{height:9px;background:#e8efec;border-radius:20px;overflow:hidden;margin:10px 0 6px}.progress span{display:block;height:100%;background:var(--green);border-radius:20px}button.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:800}button.secondary{background:#e8efec;color:var(--ink);border:0;border-radius:12px;padding:11px 13px;font-weight:750}button.danger{background:#fff0ed;color:var(--red);border:0;border-radius:10px;padding:8px 10px;font-weight:700;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}label{display:block;font-size:12px;color:var(--muted);font-weight:750;margin:9px 0 4px}input,select,textarea{width:100%;padding:12px;border:1px solid #d9e4df;border-radius:11px;background:#fff;color:var(--ink);margin:4px 0 8px}textarea{resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry strong{display:block}.meta{font-size:12px;color:var(--muted);margin-top:3px}.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:13px}.note{background:#fff8e9;border:1px solid #f0e3c9;border-radius:12px;padding:12px;font-size:12px;line-height:1.45;color:#76572c}.hidden{display:none!important}.barrow{display:flex;align-items:end;gap:7px;height:112px;margin-top:14px}.barcol{flex:1;text-align:center;min-width:0}.bar{background:#8bc8b2;border-radius:6px 6px 2px 2px;min-height:3px}.barcol small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.setrow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;align-items:center}.setrow input{margin:3px 0;padding:9px}.setrow button{padding:8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:3}.bottominner{max-width:730px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}.bottom small{font-size:10px;color:var(--muted)}@media(min-width:600px){main{padding-top:22px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR PERSONAL TRAINING LOG</div><div class="brand">Fitness HQ</div><div class="sub">Build consistency. Get fitter. Reach 85 kg.</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="home">Overview</button><button class="tab" data-tab="workouts">Workouts</button><button class="tab" data-tab="weight">Weight</button><button class="tab" data-tab="progress">Progress</button>
+</nav>
+<section id="home">
+<div class="grid">
+<div class="card"><div class="label">CURRENT WEIGHT</div><div class="big" id="currentWeight">97.0 kg</div><div class="small" id="weightDelta">Starting baseline</div></div>
+<div class="card"><div class="label">TARGET WEIGHT</div><div class="big">85 kg</div><div class="small">12 kg from baseline</div></div>
+<div class="card"><div class="label">THIS WEEK</div><div class="big" id="weekCount">0 / 4</div><div class="small">Sessions completed</div></div>
+<div class="card"><div class="label">RUNNING DISTANCE</div><div class="big" id="weekKm">0 km</div><div class="small">This week</div></div>
+</div>
+<div class="card"><h3>Weight goal</h3><div class="progress"><span id="goalBar" style="width:0%"></span></div><div class="small" id="goalText">97 kg → 85 kg</div></div>
+<div class="card"><h3>Weekly activity</h3><div class="small">Aim for 3–4 sessions. Consistency beats perfection.</div><div class="barrow" id="weekBars"></div></div>
+<div class="card"><h3>Recent sessions</h3><div id="recent" class="empty">No workouts logged yet.</div><div class="actions"><button class="primary" onclick="showTab('workouts')">Log a workout</button><button class="secondary" onclick="showTab('weight')">Log weight</button></div></div>
+<div class="note">Your records are stored in this browser on this device. Use Export backup regularly. Browser data can be lost if you clear website data or change devices.</div>
+</section>
+<section id="workouts" class="hidden">
+<h2>Log a workout</h2>
+<div class="card"><form id="workoutForm">
+<label>Date</label><input type="date" id="wDate" required>
+<label>Session type</label><select id="wType"><option>Run</option><option>Strength</option><option>Walk</option><option>Other cardio</option></select>
+<div class="formgrid"><div><label>Duration (minutes)</label><input type="number" id="wDuration" min="1" placeholder="e.g. 35"></div><div><label>Distance (km)</label><input type="number" id="wDistance" min="0" step=".01" placeholder="if applicable"></div></div>
+<div class="formgrid"><div><label>Average pace (min/km)</label><input id="wPace" placeholder="e.g. 5:30"></div><div><label>Effort (1–10)</label><select id="wEffort"><option value="">Not set</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></div>
+<label>Exercises / notes</label><textarea id="wNotes" rows="3" placeholder="e.g. Squat 3×8 at 60 kg"></textarea>
+<div id="strengthFields" class="hidden"><h3>Strength exercise details</h3><div id="exerciseRows"></div><button type="button" class="secondary" id="addExercise">+ Add exercise</button></div>
+<button class="primary" type="submit" style="width:100%;margin-top:10px">Save workout</button>
+</form></div>
+<h2>Workout history</h2><div class="card" id="workoutList"><div class="empty">No workouts yet.</div></div>
+</section>
+<section id="weight" class="hidden">
+<h2>Weight tracker</h2><div class="card"><div class="label">LATEST WEIGH-IN</div><div class="big" id="latestWeight">97.0 kg</div><div class="small">Starting baseline: 97 kg · Goal: 85 kg</div></div>
+<div class="card"><h3>Add weigh-in</h3><form id="weightForm"><label>Date</label><input type="date" id="weightDate" required><label>Weight (kg)</label><input type="number" id="weightValue" min="30" max="300" step=".1" placeholder="97.0" required><button class="primary" style="width:100%">Save weigh-in</button></form></div>
+<div class="card"><h3>Weigh-in history</h3><div id="weightList"></div></div>
+</section>
+<section id="progress" class="hidden">
+<h2>Your progress</h2><div class="grid">
+<div class="card"><div class="label">TOTAL WORKOUTS</div><div class="big" id="totalWorkouts">0</div></div>
+<div class="card"><div class="label">TOTAL RUNNING</div><div class="big" id="totalKm">0 km</div></div>
+<div class="card"><div class="label">WEIGHT CHANGE</div><div class="big" id="weightChange">0 kg</div></div>
+<div class="card"><div class="label">STRENGTH SESSIONS</div><div class="big" id="strengthCount">0</div></div>
+</div>
+<div class="card"><h3>Weight trend</h3><div id="weightChart" class="empty">Add weigh-ins to see your trend.</div></div>
+<div class="card"><h3>Running benchmarks</h3><div class="entry"><strong>Historical 5K: 21:55</strong><div class="meta">A previous best, not a current target.</div></div><div class="entry"><strong>Historical 10K: 46:46</strong><div class="meta">Build back gradually before testing these.</div></div></div>
+<div class="card"><h3>Training principles</h3><ul style="padding-left:19px;line-height:1.7;font-size:13px;color:#52656a"><li>Build back gradually; don't chase old PBs immediately.</li><li>Keep most runs comfortable enough to speak in sentences.</li><li>Use strength training to help preserve muscle while losing weight.</li><li>Judge weight by the trend over several weeks.</li></ul></div>
+</section>
+</main>
+<div class="bottom"><div class="bottominner"><small>PRIVATE · DEVICE-STORED DATA</small><div class="actions"><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div></div>
+<script>
+const KEY='fitness-hq-data-v2';
+const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10);
+const blank=()=>({workouts:[],weights:[{id:'baseline',date:today(),value:97,baseline:true}]});
+let data=blank();
+try{const s=localStorage.getItem(KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p.workouts)&&Array.isArray(p.weights))data=p}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));render()}catch(e){alert('Could not save data in this browser. Export a backup and check available storage.')}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateText(s){return new Date(s+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function startOfWeek(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)}
+function showTab(t){document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));$(t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+$('wDate').value=today();$('weightDate').value=today();
+function exerciseRow(){const d=document.createElement('div');d.className='setrow';d.innerHTML='<input aria-label="Exercise name" placeholder="Exercise" class="ex-name"><input aria-label="Sets" type="number" min="1" placeholder="Sets" class="ex-sets"><input aria-label="Reps" type="number" min="1" placeholder="Reps" class="ex-reps"><button type="button" class="danger">×</button>';d.querySelector('button').onclick=()=>d.remove();$('exerciseRows').appendChild(d)}
+$('addExercise').onclick=exerciseRow;
+$('wType').addEventListener('change',()=>{$('strengthFields').classList.toggle('hidden',$('wType').value!=='Strength')});
+$('workoutForm').addEventListener('submit',e=>{e.preventDefault();const exercises=[...document.querySelectorAll('.setrow')].map(r=>({name:r.querySelector('.ex-name').value,sets:r.querySelector('.ex-sets').value,reps:r.querySelector('.ex-reps').value})).filter(x=>x.name);data.workouts.push({id:crypto.randomUUID(),date:$('wDate').value,type:$('wType').value,duration:$('wDuration').value,distance:$('wDistance').value,pace:$('wPace').value,effort:$('wEffort').value,notes:$('wNotes').value,exercises});e.target.reset();$('wDate').value=today();$('strengthFields').classList.add('hidden');$('exerciseRows').innerHTML='';persist();showTab('workouts')});
+$('weightForm').addEventListener('submit',e=>{e.preventDefault();data.weights.push({id:crypto.randomUUID(),date:$('weightDate').value,value:Number($('weightValue').value)});e.target.reset();$('weightDate').value=today();persist();showTab('weight')});
+function deleteWorkout(id){if(confirm('Delete this workout?')){data.workouts=data.workouts.filter(w=>w.id!==id);persist()}}
+function deleteWeight(id){if(confirm('Delete this weigh-in?')){data.weights=data.weights.filter(w=>w.id!==id);persist()}}
+function exportData(){const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='fitness-hq-backup.json';a.click();URL.revokeObjectURL(u)}
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.workouts)||!Array.isArray(d.weights))throw Error();if(confirm('Replace current Fitness HQ data with this backup?')){data=d;persist()}}catch(_){alert('Could not read that backup file.')}e.target.value=''});
+function render(){
+data.workouts.sort((a,b)=>b.date.localeCompare(a.date));data.weights.sort((a,b)=>a.date.localeCompare(b.date));
+const latest=data.weights.at(-1)?.value??97,lost=97-latest,pct=Math.max(0,Math.min(100,lost/12*100)),week=startOfWeek(),weekly=data.workouts.filter(w=>w.date>=week),km=weekly.reduce((s,w)=>s+(Number(w.distance)||0),0);
+$('currentWeight').textContent=latest.toFixed(1)+' kg';$('latestWeight').textContent=latest.toFixed(1)+' kg';$('weightDelta').textContent=lost>=0?lost.toFixed(1)+' kg down from baseline':Math.abs(lost).toFixed(1)+' kg above baseline';$('goalBar').style.width=pct+'%';$('goalText').textContent=`${latest.toFixed(1)} kg now · ${(latest-85).toFixed(1)} kg to target`;
+$('weekCount').textContent=weekly.length+' / 4';$('weekKm').textContent=km.toFixed(1)+' km';
+const days=['M','T','W','T','F','S','S'];$('weekBars').innerHTML=days.map((d,i)=>{const n=weekly.filter(w=>(new Date(w.date+'T12:00:00').getDay()+6)%7===i).length;return `<div class="barcol"><div class="bar" style="height:${Math.max(4,n*25)}px;opacity:${n?1:.35}"></div><small>${d}</small></div>`}).join('');
+const recent=data.workouts.slice(0,3);$('recent').innerHTML=recent.length?recent.map(w=>`<div class="entry"><strong>${esc(w.type)} · ${dateText(w.date)}</strong><div class="meta">${w.duration?esc(w.duration)+' min · ':''}${w.distance?esc(w.distance)+' km · ':''}${esc(w.notes)}</div></div>`).join(''):'<div class="empty">No workouts logged yet. Your first session starts the record.</div>';
+$('workoutList').innerHTML=data.workouts.length?data.workouts.map(w=>`<div class="entry"><strong>${esc(w.type)} · ${dateText(w.date)}</strong><div class="meta">${w.duration?esc(w.duration)+' min · ':''}${w.distance?esc(w.distance)+' km · ':''}${w.pace?'Pace '+esc(w.pace)+' · ':''}${w.effort?'Effort '+esc(w.effort)+'/10 · ':''}${esc(w.notes)}</div>${(w.exercises||[]).map(x=>`<div class="meta">• ${esc(x.name)}: ${esc(x.sets)} sets × ${esc(x.reps)} reps</div>`).join('')}<button class="danger" style="margin-top:8px" onclick="deleteWorkout('${w.id}')">Delete workout</button></div>`).join(''):'<div class="empty">No workouts yet.</div>';
+$('weightList').innerHTML=[...data.weights].reverse().map(w=>`<div class="entry"><strong>${Number(w.value).toFixed(1)} kg</strong><div class="meta">${dateText(w.date)} ${w.baseline?'· Starting baseline':''}</div>${!w.baseline?`<button class="danger" style="margin-top:7px" onclick="deleteWeight('${w.id}')">Delete</button>`:''}</div>`).join('');
+$('totalWorkouts').textContent=data.workouts.length;$('totalKm').textContent=data.workouts.reduce((s,w)=>s+(Number(w.distance)||0),0).toFixed(1)+' km';$('weightChange').textContent=(97-latest).toFixed(1)+' kg';$('strengthCount').textContent=data.workouts.filter(w=>w.type==='Strength').length;
+const vals=data.weights;$('weightChart').innerHTML=vals.length<2?'<div class="empty">Add another weigh-in to see your trend.</div>':`<div class="barrow">${vals.map(w=>`<div class="barcol"><div class="bar" title="${w.value} kg" style="height:${Math.max(8,(w.value-75)*4)}px"></div><small>${dateText(w.date).replace(/, \d{4}/,'')}</small></div>`).join('')}</div><div class="small">Recorded weigh-ins. Weigh under similar conditions for a more useful trend.</div>`;
+}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
